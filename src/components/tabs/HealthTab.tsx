@@ -33,7 +33,7 @@ export default function HealthTab({ data, shoppingList, onShoppingUpdate }: Heal
     {
       days: '1-3',
       title: 'Withdrawal Phase',
-      description: 'Initial cravings, mood swings, headaches. Your body is clearing sugar toxins.',
+      description: 'Initial cravings and mood swings as your routine adjusts.',
       symptoms: ['Irritability', 'Brain fog', 'Fatigue']
     },
     {
@@ -45,7 +45,7 @@ export default function HealthTab({ data, shoppingList, onShoppingUpdate }: Heal
     {
       days: '8-14',
       title: 'Metabolic Reset',
-      description: 'Your cells become more insulin-sensitive. Fat burning increases.',
+      description: 'Energy feels steadier and sweet cravings lose intensity.',
       symptoms: ['Weight loss begins', 'Skin clears up', 'Stable energy']
     },
     {
@@ -92,8 +92,8 @@ export default function HealthTab({ data, shoppingList, onShoppingUpdate }: Heal
   return (
     <div className="p-4 space-y-4">
       <div className="pt-2 pb-4">
-        <h1 className="text-2xl font-bold text-foreground">Health Timeline</h1>
-        <p className="text-sm text-muted">Your body's recovery journey</p>
+        <h1 className="text-2xl font-bold text-foreground">Habit Timeline</h1>
+        <p className="text-sm text-muted">What typical habit shifts often look like</p>
       </div>
 
       <div className="space-y-3">
