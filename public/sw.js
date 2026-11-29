@@ -1,18 +1,14 @@
-// AdioSugar Service Worker - Basic offline caching
-const CACHE_NAME = 'adiosugar-v1'
-const STATIC_CACHE = 'adiosugar-static-v1'
+const CACHE_NAME = 'adiosugar-v2'
+const STATIC_CACHE = 'adiosugar-static-v2'
 
-// Assets to cache immediately on install
 const STATIC_ASSETS = [
-  '/',
-  '/app',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
-  '/favicon.ico'
+  '/favicon.ico',
+  '/offline.html'
 ]
 
-// Install event - cache static assets
 self.addEventListener('install', (event) => {
   console.log('[SW] Installing service worker...')
   event.waitUntil(
@@ -25,7 +21,6 @@ self.addEventListener('install', (event) => {
   )
 })
 
-// Activate event - clean up old caches
 self.addEventListener('activate', (event) => {
   console.log('[SW] Activating service worker...')
   event.waitUntil(
@@ -41,14 +36,22 @@ self.addEventListener('activate', (event) => {
   )
 })
 
-// Fetch event - serve from cache, fallback to network
+function isStaticImageRequest(request) {
+  const url = request.url
+  return (
+    url.includes('/icon-192.png') ||
+    url.includes('/icon-512.png') ||
+    url.includes('/favicon.ico') ||
+    url.includes('/manifest.json') ||
+    /\.(png|jpg|jpeg|gif|webp|svg)$/i.test(url)
+  )
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event
 
-  // Skip non-GET requests
   if (request.method !== 'GET') return
 
-  // Skip Supabase API calls and external resources
   if (
     request.url.includes('supabase.co') ||
     request.url.includes('openai.com') ||
@@ -58,43 +61,51 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  event.respondWith(
-    caches.match(request)
-      .then((cachedResponse) => {
+  if (isStaticImageRequest(request)) {
+    event.respondWith(
+      caches.match(request).then((cachedResponse) => {
         if (cachedResponse) {
-          console.log('[SW] Serving from cache:', request.url)
           return cachedResponse
         }
-
-        // Not in cache - fetch from network and cache it
-        return fetch(request)
-          .then((response) => {
-            // Only cache successful responses
-            if (!response || response.status !== 200 || response.type === 'error') {
-              return response
-            }
-
-            // Clone the response before caching
-            const responseToCache = response.clone()
-
-            caches.open(CACHE_NAME)
-              .then((cache) => {
-                cache.put(request, responseToCache)
-              })
-
+        return fetch(request).then((response) => {
+          if (!response || response.status !== 200 || response.type === 'error') {
             return response
+          }
+          const responseToCache = response.clone()
+          caches.open(STATIC_CACHE).then((cache) => {
+            cache.put(request, responseToCache)
           })
-          .catch((error) => {
-            console.log('[SW] Fetch failed:', error)
-            // Return offline fallback if available
-            return caches.match('/offline.html')
-              .then((fallback) => fallback || new Response('Offline'))
-          })
+          return response
+        })
+      })
+    )
+    return
+  }
+
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (!response || response.status !== 200 || response.type === 'error') {
+          return response
+        }
+        const responseToCache = response.clone()
+        caches.open(CACHE_NAME).then((cache) => {
+          cache.put(request, responseToCache)
+        })
+        return response
+      })
+      .catch(() => {
+        return caches.match(request).then((cachedResponse) => {
+          if (cachedResponse) {
+            console.log('[SW] Network failed, serving from cache:', request.url)
+            return cachedResponse
+          }
+          return caches.match('/offline.html').then((fallback) => fallback || new Response('Offline'))
+        })
       })
   )
 })
 
-// Background sync for offline data
 self.addEventListener('sync', (event) => {
   console.log('[SW] Background sync:', event.tag)
   if (event.tag === 'sync-quiz-data') {
@@ -104,11 +115,9 @@ self.addEventListener('sync', (event) => {
 
 async function syncQuizData() {
   console.log('[SW] Syncing quiz data...')
-  // Placeholder for future background sync logic
   return Promise.resolve()
 }
 
-// Push notifications (future feature)
 self.addEventListener('push', (event) => {
   console.log('[SW] Push notification received')
   const options = {
