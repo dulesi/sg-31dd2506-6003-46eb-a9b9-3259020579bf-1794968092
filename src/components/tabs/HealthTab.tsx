@@ -158,7 +158,7 @@ export default function HealthTab({ data, shoppingList, onShoppingUpdate }: Heal
       <div className="pt-4">
         <h2 className="text-xl font-bold text-foreground mb-4">Emergency Pantry Shopping List</h2>
         <p className="text-sm text-muted mb-4">
-          Stock these items to handle cravings without breaking your streak
+          Stock these items to handle cravings without breaking your streak. Check when bought, uncheck when stock is empty.
         </p>
 
         <div className="space-y-4">
