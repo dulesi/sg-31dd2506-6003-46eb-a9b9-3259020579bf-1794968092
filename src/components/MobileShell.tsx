@@ -10,9 +10,9 @@ interface MobileShellProps {
 }
 
 const tabs = [
-  { id: 'progress' as TabId, label: 'Progress', icon: Home },
+  { id: 'progress' as TabId, label: 'Home', icon: Home },
   { id: 'coach' as TabId, label: 'Coach', icon: HeartPulse },
-  { id: 'health' as TabId, label: 'Health', icon: ShoppingBag },
+  { id: 'health' as TabId, label: 'Progress', icon: ShoppingBag },
   { id: 'account' as TabId, label: 'Account', icon: User }
 ]
 
