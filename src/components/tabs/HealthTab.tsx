@@ -111,14 +111,15 @@ export default function HealthTab({ data, shoppingList, onShoppingUpdate }: Heal
               }`}
             >
               <div className="flex items-start gap-4">
-                <div className={`flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm ${
+                <div className={`flex-shrink-0 w-12 h-12 rounded-full flex flex-col items-center justify-center font-bold ${
                   status === 'active'
                     ? 'bg-primary text-primary-foreground'
                     : status === 'completed'
                     ? 'bg-primary/30 text-primary'
                     : 'bg-muted/20 text-muted'
                 }`}>
-                  {phase.days.split('-')[0]}
+                  <span className="text-[8px] font-semibold leading-none uppercase tracking-wide opacity-80">Day</span>
+                  <span className="text-sm leading-tight">{phase.days.split('-')[0]}</span>
                 </div>
                 <div className="flex-1 space-y-2">
                   <div className="flex items-center gap-2">
