@@ -9,9 +9,9 @@ interface SEOProps {
 
 // SEO elements that can be used in _document.tsx (returns JSX without Head wrapper)
 export function SEOElements({
-  title = "Hello World",
-  description = "Welcome to my app",
-  image = "/og-image.png",
+  title = "AdioSugar - 30-Day Sugar Detox Program",
+  description = "Break free from sugar cravings in 30 days. Track your streak, get instant craving support, and feel steadier energy every day.",
+  image = "/adiosugar-logo-1200px.png",
   url,
 }: SEOProps) {
   return (
@@ -39,9 +39,9 @@ export function SEOElements({
 // SEO component for use in pages/_app.tsx or individual pages (uses next/head)
 // Note: Flattened structure (no fragment) for better Next.js Head compatibility during hot reload
 export function SEO({
-  title = "Hello World",
-  description = "Welcome to my app",
-  image = "/og-image.png",
+  title = "AdioSugar - 30-Day Sugar Detox Program",
+  description = "Break free from sugar cravings in 30 days. Track your streak, get instant craving support, and feel steadier energy every day.",
+  image = "/adiosugar-logo-1200px.png",
   url,
 }: SEOProps) {
   return (
