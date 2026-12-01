@@ -6,6 +6,7 @@ import CoachTab from '@/components/tabs/CoachTab'
 import HealthTab from '@/components/tabs/HealthTab'
 import AccountTab from '@/components/tabs/AccountTab'
 import AuthScreen from '@/components/AuthScreen'
+import PanicFlow from '@/components/PanicFlow'
 import { getProgressData, updateProgressData, getShoppingList, updateShoppingList, incrementPanicClick } from '@/lib/localStorage'
 import { supabase } from '@/integrations/supabase/client'
 
@@ -17,6 +18,7 @@ export default function App() {
   const [shoppingList, setShoppingList] = useState(getShoppingList())
   const [triggerCoach, setTriggerCoach] = useState(false)
   const [showLimitModal, setShowLimitModal] = useState(false)
+  const [showPanicFlow, setShowPanicFlow] = useState(false)
   const [aiContextSummary, setAiContextSummary] = useState<string>('')
 
   useEffect(() => {
@@ -137,8 +139,7 @@ export default function App() {
       return
     }
 
-    setTriggerCoach(true)
-    setActiveTab('coach')
+    setShowPanicFlow(true)
   }
 
   const handleLimitModalDismiss = () => {
@@ -241,6 +242,10 @@ export default function App() {
             </div>
           </div>
         </div>
+      )}
+
+      {showPanicFlow && (
+        <PanicFlow onClose={() => setShowPanicFlow(false)} />
       )}
     </MobileShell>
   )

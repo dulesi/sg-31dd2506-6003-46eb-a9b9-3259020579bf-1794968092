@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 
 type RequestBody = {
-  type: 'craving' | 'daily-hack' | 'alternative' | 'self-control' | 'mindset-assessment'
+  type: 'craving' | 'daily-hack' | 'alternative' | 'self-control' | 'mindset-assessment' | 'panic-intervention'
   trigger?: string
   intensity?: number
   currentAdvice?: string
@@ -9,6 +9,7 @@ type RequestBody = {
   timing?: string
   supportType?: string
   aiContextSummary?: string
+  excludedItems?: string[]
 }
 
 const triggerContextMap: Record<string, string> = {
@@ -31,7 +32,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const { type, trigger, intensity, currentAdvice, feeling, timing, supportType, aiContextSummary }: RequestBody = req.body
+  const { type, trigger, intensity, currentAdvice, feeling, timing, supportType, aiContextSummary, excludedItems }: RequestBody = req.body
 
   if (!process.env.OPENAI_API_KEY) {
     return res.status(500).json({ error: 'OpenAI API key not configured' })
@@ -85,6 +86,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       maxTokens = 250
       systemPrompt = personalizationPrefix + 'You are an empathetic behavioral coach for the "AdioSugar" app. Generate a structured JSON response with exactly 3 keys: "biology", "community", "action". Do NOT use markdown formatting or numbered headers. Keep each section concise and actionable:\n- "biology": 2 sentences validating their feeling and explaining the dopamine/blood sugar connection\n- "community": 1-2 sentences sharing how others handle this state\n- "action": 1 clear 2-minute mindset shift or practical action\n\nOutput ONLY valid JSON, no additional text.'
       userPrompt = `User check-in: Feeling "${feeling}", started "${timing}", needs "${supportType}". Return structured JSON response.`
+    } else if (type === 'panic-intervention') {
+      if (!trigger || !intensity) {
+        return res.status(400).json({ error: 'Missing trigger or intensity' })
+      }
+
+      const excluded = Array.isArray(excludedItems) ? excludedItems : []
+
+      temperature = 0.6
+      maxTokens = 150
+      systemPrompt = personalizationPrefix + 'You are an elite emergency sugar-craving intervention coach for the "AdioSugar" app. You MUST select exactly ONE food/drink item STRICTLY from this ALLOWED ITEMS LIST, and NEVER invent or suggest anything outside it:\n\nHydration Heroes: Sparkling Water, Mint Tea, Cucumber, Green Tea\nCrunchy Alternatives: Raw Almonds, Walnuts, Pumpkin Seeds, Carrot Sticks, Celery\nTaste-Bud Resetters: 85%+ Dark Chocolate, Cinnamon Sticks, Unsweetened Cocoa Powder\nProtein Stabilizers: Hard-Boiled Eggs, Plain Greek Yogurt, String Cheese, Turkey Slices\n\nOutput ONLY valid JSON with exactly 2 keys: "item" (the exact item name copied verbatim from the list above) and "action" (one immediate, specific, tactical action step using that item, max 30 words). No markdown, no extra text.'
+      userPrompt = `User craving trigger: ${triggerContextMap[trigger] || trigger}. Intensity: ${intensityLevelMap[intensity] || intensity}.${excluded.length > 0 ? ` These items are NOT available at home / already rejected this session, you MUST pick a DIFFERENT item from the allowed list: ${excluded.join(', ')}.` : ''} Return structured JSON with "item" and "action".`
     } else {
       return res.status(400).json({ error: 'Invalid type' })
     }
@@ -117,7 +129,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       throw new Error('No advice generated')
     }
 
-    if (type === 'mindset-assessment') {
+    if (type === 'mindset-assessment' || type === 'panic-intervention') {
       try {
         const jsonAdvice = JSON.parse(advice)
         return res.status(200).json({ advice: jsonAdvice })
