@@ -1,6 +1,6 @@
 ---
 title: Dedicated Panic Intervention Flow
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [panic, ai-coach, modal]
