@@ -57,13 +57,13 @@ export async function deleteUserAccount(): Promise<void> {
     // Sign out from Supabase session
     await supabase.auth.signOut()
     
-    // Redirect to home page
-    window.location.href = '/'
+    // Redirect to login/register screen (no access to quiz or pricing)
+    window.location.href = '/app'
   } catch (err) {
     console.error('Error deleting account:', err)
     // Even if Supabase delete fails, clear local data and redirect
     localStorage.clear()
     await supabase.auth.signOut()
-    window.location.href = '/'
+    window.location.href = '/app'
   }
 }
