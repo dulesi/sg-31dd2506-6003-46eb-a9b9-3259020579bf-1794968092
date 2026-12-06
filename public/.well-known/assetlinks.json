@@ -1,10 +1,18 @@
 [
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.adiosugar.twa",
-      "sha256_cert_fingerprints": ["D8:1F:BA:1F:F8:3F:2D:61:35:97:21:BF:49:F1:B2:1F:AE:BB:30:FE:D1:78:2F:CF:05:ED:01:78:F1:F5:2F:84"]
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls",
+            "delegate_permission/common.get_login_creds"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.adiosugar.twa",
+            "sha256_cert_fingerprints": [
+                "D8:1F:BA:1F:F8:3F:2D:61:35:97:21:BF:49:F1:B2:1F:AE:BB:30:FE:D1:78:2F:CF:05:ED:01:78:F1:F5:2F:84",
+                "9A:F8:C4:F1:16:C6:D0:D5:88:B4:B7:A4:A8:A7:DF:7C:3F:6F:72:94:E9:F4:F1:5F:5F:DF:5F:42:63:E3:C2:EC",
+                "27:8A:DD:23:21:89:2A:DE:4F:36:53:03:8A:C4:D2:73:DF:C7:E5:E5:40:C6:80:B9:72:CE:04:79:24:FF:48:0F",
+                "3A:78:12:59:FA:A5:5E:BA:A6:23:D6:DC:82:FF:C8:D4:4E:D0:D6:17:13:DF:F8:F6:BC:9D:93:1F:92:B4:CE:EA"
+            ]
+        }
     }
-  }
 ]
