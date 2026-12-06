@@ -86,7 +86,7 @@ export default function AccountTab({ data, onUpdate, onReset }: AccountTabProps)
         description: "You have been logged out of your account.",
       })
       
-      window.location.href = '/'
+      window.location.href = '/app'
     } catch (err: any) {
       toast({
         title: "Error",
