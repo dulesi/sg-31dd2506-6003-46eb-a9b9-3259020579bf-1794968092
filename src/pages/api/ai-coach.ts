@@ -114,7 +114,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           { role: 'user', content: userPrompt }
         ],
         max_tokens: maxTokens,
-        temperature: temperature
+        temperature: temperature,
+        reasoning_effort: 'none'
       })
     })
 
